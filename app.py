@@ -18,6 +18,7 @@ class VoiceVibe(rumps.App):
         self.transcriber = Transcriber()
         self.injector = Injector()
         self._recording = False
+        self._process_lock = threading.Lock()
         self._listener = keyboard.Listener(
             on_press=self._on_press,
             on_release=self._on_release,
@@ -44,8 +45,12 @@ class VoiceVibe(rumps.App):
     def _process(self, audio: np.ndarray):
         if len(audio) == 0:
             return
-        text = self.transcriber.transcribe(audio)
-        self.injector.inject(text)
+        with self._process_lock:
+            text = self.transcriber.transcribe(audio)
+            self.injector.inject(text)
+
+    def clean_up(self, sender):
+        self._listener.stop()
 
 if __name__ == "__main__":
     VoiceVibe().run()
