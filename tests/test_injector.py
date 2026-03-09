@@ -1,4 +1,4 @@
-from unittest.mock import patch, call
+from unittest.mock import patch
 from injector import Injector
 
 def test_inject_sets_clipboard_and_pastes():
