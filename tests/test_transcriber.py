@@ -1,20 +1,21 @@
+# tests/test_transcriber.py
+import pytest
 import numpy as np
 from transcriber import Transcriber
 
-def test_transcriber_loads():
-    t = Transcriber()
-    assert t.model is not None
+@pytest.fixture(scope="module")
+def transcriber():
+    return Transcriber()
 
-def test_transcribe_silent_audio_returns_string():
-    t = Transcriber()
-    # 1 second of silence at 16kHz
+def test_transcriber_loads(transcriber):
+    assert transcriber.model is not None
+
+def test_transcribe_silent_audio_returns_string(transcriber):
     audio = np.zeros(16000, dtype=np.float32)
-    result = t.transcribe(audio)
+    result = transcriber.transcribe(audio)
     assert isinstance(result, str)
 
-def test_transcribe_empty_returns_empty_string():
-    t = Transcriber()
+def test_transcribe_silent_audio_produces_short_result(transcriber):
     audio = np.zeros(16000, dtype=np.float32)
-    result = t.transcribe(audio)
-    # silence should produce empty or near-empty string
+    result = transcriber.transcribe(audio)
     assert len(result) < 10
