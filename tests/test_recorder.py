@@ -1,10 +1,15 @@
 import time
 import numpy as np
+import pytest
 from recorder import Recorder
 
 def test_recorder_starts_and_stops():
+    import sounddevice as sd
     r = Recorder()
-    r.start()
+    try:
+        r.start()
+    except sd.PortAudioError:
+        pytest.skip("No audio device available")
     time.sleep(0.2)
     audio = r.stop()
     assert isinstance(audio, np.ndarray)

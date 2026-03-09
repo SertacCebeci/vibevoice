@@ -19,7 +19,7 @@ class Recorder:
         )
         self._stream.start()
 
-    def _callback(self, indata: np.ndarray, frames: int, time, status):
+    def _callback(self, indata: np.ndarray, frames: int, time_info, status):
         self._frames.append(indata.copy())
 
     def stop(self) -> np.ndarray:
