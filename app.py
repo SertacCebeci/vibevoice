@@ -24,6 +24,7 @@ class VoiceVibe(rumps.App):
             on_release=self._on_release,
         )
         self._listener.start()
+        rumps.events.before_quit(self._on_quit)
 
     def _is_right_option(self, key) -> bool:
         return key == keyboard.Key.alt_r
@@ -49,7 +50,7 @@ class VoiceVibe(rumps.App):
             text = self.transcriber.transcribe(audio)
             self.injector.inject(text)
 
-    def clean_up(self, sender):
+    def _on_quit(self):
         self._listener.stop()
 
 if __name__ == "__main__":
